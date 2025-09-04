@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EditMeasurementsWindow</class>
+ <widget class="QMainWindow" name="EditMeasurementsWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Edit Customer Measurements - TailorPro</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Main Application Styles - Dark Theme */
+QMainWindow {
+    background-color: #1a1a1a;
+    color: white;
+    font-family: &quot;Spline Sans&quot;, &quot;Noto Sans&quot;, sans-serif;
+}
+
+QWidget {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* Header Widget */
+QWidget#HeaderWidget {
+    border-bottom: 1px solid #363636;
+    padding: 12px 40px;
+    background-color: #1a1a1a;
+}
+
+/* Logo Label */
+QLabel#LogoLabel {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Title Label */
+QLabel#TitleLabel {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 16px;
+    color: white;
+}
+
+/* Profile Label */
+QLabel#ProfileLabel {
+    background-color: #4d4d4d;
+    border-radius: 20px;
+    margin-left: 32px;
+}
+
+/* Page Title */
+QLabel#PageTitleLabel {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    padding: 16px;
+    margin-bottom: 8px;
+}
+
+/* Page Subtitle */
+QLabel#PageSubtitleLabel {
+    font-size: 14px;
+    color: #adadad;
+    padding: 0px 16px 16px 16px;
+    margin-bottom: 16px;
+}
+
+/* Form Labels */
+QLabel#PhoneLabel, QLabel#EmailLabel, QLabel#PreferencesLabel,
+QLabel#CollarLabel, QLabel#BackLabel, QLabel#WaistLabel, QLabel#SleeveLabel,
+QLabel#ShoulderLabel, QLabel#ThighLabel, QLabel#HipLabel, QLabel#BellyLabel {
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    padding-bottom: 8px;
+}
+
+/* Form Inputs */
+QLineEdit {
+    background-color: #363636 !important;
+    color: white !important;
+    border: 1px solid #4d4d4d !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    font-size: 16px !important;
+    font-weight: normal !important;
+    min-height: 20px !important;
+}
+
+QLineEdit:focus {
+    background-color: #363636 !important;
+    border: 1px solid #4d4d4d !important;
+    outline: none !important;
+}
+
+QLineEdit::placeholder {
+    color: #adadad !important;
+}
+
+/* Text Edit for Preferences */
+QTextEdit {
+    background-color: #363636 !important;
+    color: white !important;
+    border: 1px solid #4d4d4d !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    font-size: 16px !important;
+    font-weight: normal !important;
+}
+
+QTextEdit:focus {
+    background-color: #363636 !important;
+    border: 1px solid #4d4d4d !important;
+    outline: none !important;
+}
+
+/* Cancel Button */
+QPushButton#CancelButton {
+    background-color: #363636 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 10px 20px !important;
+    font-weight: bold !important;
+    font-size: 14px !important;
+    min-width: 84px !important;
+    max-height: 40px !important;
+}
+
+QPushButton#CancelButton:hover {
+    background-color: #4d4d4d !important;
+}
+
+QPushButton#CancelButton:pressed {
+    background-color: #2d2d2d !important;
+}
+
+/* Save Button */
+QPushButton#SaveButton {
+ background-color: black !important;
+    color: white !important;
+    border: 2px solid white !important; /* visible border */
+    border-radius: 20px !important;     /* rounded corners */
+    padding: 10px 20px !important;
+    font-weight: bold !important;
+    font-size: 12px !important;
+    min-width: 70px !important;
+    max-height: 30px !important;
+}
+
+QPushButton#SaveButton:hover {
+       background-color: white !important;
+    color: black !important;
+    border: 2px solid black !important;
+}
+
+QPushButton#SaveButton:pressed {
+    background-color: #25b855 !important;
+}
+
+/* Form Widget Container */
+QWidget#FormWidget {
+    background-color: transparent;
+}
+
+/* Scroll Area */
+QScrollArea {
+    border: none;
+    background-color: #1a1a1a;
+}
+
+QScrollArea &gt; QWidget &gt; QWidget {
+    background-color: #1a1a1a;
+}
+
+QScrollBar:vertical {
+    background-color: #2d2d2d;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #4d4d4d;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #5d5d5d;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+}
+
+/* Container Widgets */
+QWidget#TitleContainer, QWidget#PhoneContainer, QWidget#EmailContainer, QWidget#PreferencesContainer,
+QWidget#CollarContainer, QWidget#BackContainer, QWidget#WaistContainer, QWidget#SleeveContainer,
+QWidget#ShoulderContainer, QWidget#ThighContainer, QWidget#HipContainer, QWidget#BellyContainer,
+QWidget#ButtonContainer {
+    background-color: transparent;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="CentralWidget">
+   <layout class="QVBoxLayout" name="MainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="HeaderLayout">
+      <property name="leftMargin">
+       <number>40</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>40</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="LogoLabel">
+        <property name="minimumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>🎯</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="TitleLabel">
+        <property name="text">
+         <string>TailorPro</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="HeaderSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="ProfileLabel">
+        <property name="minimumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="ScrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="ScrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>-562</y>
+         <width>1188</width>
+         <height>1402</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="ContentLayout">
+        <property name="leftMargin">
+         <number>160</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>160</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="TitleLayout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="PageTitleLabel">
+            <property name="text">
+             <string>Edit Customer Measurements</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="PageSubtitleLabel">
+            <property name="text">
+             <string>Modify the measurements for the selected customer.</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="FormLayout">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <layout class="QVBoxLayout" name="PhoneLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="PhoneLabel">
+              <property name="text">
+               <string>Phone Number</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="PhoneInput">
+              <property name="placeholderText">
+               <string>Enter phone number</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="CollarLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="CollarLabel">
+              <property name="text">
+               <string>Collar (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="CollarInput">
+              <property name="placeholderText">
+               <string>Enter collar measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="BackLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="BackLabel">
+              <property name="text">
+               <string>Back (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="BackInput">
+              <property name="placeholderText">
+               <string>Enter back measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="WaistLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="WaistLabel">
+              <property name="text">
+               <string>Waist (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="WaistInput">
+              <property name="placeholderText">
+               <string>Enter waist measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="SleeveLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="SleeveLabel">
+              <property name="text">
+               <string>Sleeve (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="SleeveInput">
+              <property name="placeholderText">
+               <string>Enter sleeve measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="ShoulderLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="ShoulderLabel">
+              <property name="text">
+               <string>Shoulder (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="ShoulderInput">
+              <property name="placeholderText">
+               <string>Enter shoulder measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="ThighLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="ThighLabel">
+              <property name="text">
+               <string>Thigh (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="ThighInput">
+              <property name="placeholderText">
+               <string>Enter thigh measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="HipLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="HipLabel">
+              <property name="text">
+               <string>Hip (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="HipInput">
+              <property name="placeholderText">
+               <string>Enter hip measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="BellyLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="BellyLabel">
+              <property name="text">
+               <string>Belly (Cm)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="BellyInput">
+              <property name="placeholderText">
+               <string>Enter belly measurement</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="PreferencesLayout">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="PreferencesLabel">
+              <property name="text">
+               <string>Personal Preferences</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="PreferencesInput">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>144</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>144</height>
+               </size>
+              </property>
+              <property name="placeholderText">
+               <string>Enter personal preferences and notes</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="ButtonLayout">
+            <item>
+             <spacer name="ButtonSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="CancelButton">
+              <property name="text">
+               <string>Cancel</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="SaveButton">
+              <property name="text">
+               <string>Save Changes</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="VerticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

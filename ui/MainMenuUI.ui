@@ -1,0 +1,789 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TailorShopManager</class>
+ <widget class="QMainWindow" name="TailorShopManager">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Tailor Shop Manager</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Main Application Styles */
+QMainWindow {
+    background-color: #1a1a1a;
+    color: white;
+    font-family: &quot;Spline Sans&quot;, &quot;Noto Sans&quot;, sans-serif;
+}
+
+QWidget {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+QLabel {
+    color: white;
+}
+
+/* Header Widget */
+QWidget#HeaderWidget {
+    border-bottom: 1px solid #363636;
+    padding: 12px 40px;
+}
+
+/* Title Label */
+QLabel#TitleLabel {
+    font-size: 18px; 
+    font-weight: bold; 
+    margin-left: 16px;
+}
+
+/* Dashboard Label */
+QLabel#DashboardLabel {
+    font-size: 32px; 
+    font-weight: bold; 
+    padding: 16px;
+}
+
+/* Stats Labels */
+QLabel#CustomersLabel, QLabel#ActiveOrdersLabel, QLabel#DeliveriesLabel {
+    font-size: 16px; 
+    font-weight: 500;
+background-color: transparent;
+}
+
+QLabel#CustomersValue, QLabel#ActiveOrdersValue, QLabel#DeliveriesValue {
+    font-size: 24px; 
+    font-weight: bold;
+background-color: transparent;
+}
+
+/* Section Headers */
+QLabel#QuickActionsLabel, QLabel#RecentOrdersLabel {
+    font-size: 22px; 
+    font-weight: bold; 
+    padding: 20px 16px 12px 16px;
+}
+
+QLabel#QuickActionsLabel {
+    padding: 16px 16px 12px 16px;
+}
+
+/* Profile Label */
+QLabel#ProfileLabel {
+    background-color: #4d4d4d;
+    border-radius: 20px;
+    margin-left: 32px;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #363636;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+QPushButton:hover {
+    background-color: #4d4d4d;
+}
+
+/* Navigation Buttons */
+QPushButton#CustomersButton, QPushButton#OrdersButton, 
+QPushButton#DeliveryButton, QPushButton#InventoryButton {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+QPushButton#CustomersButton:hover, QPushButton#OrdersButton:hover,
+QPushButton#DeliveryButton:hover, QPushButton#InventoryButton:hover {
+    background-color: #363636;
+}
+
+/* Action Buttons */
+QPushButton#NewOrderButton,
+QPushButton#AddCustomerButton {
+    background-color: black;
+    color: white;
+    border: 4px solid #4d4d4d;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 14px;
+    min-width: 84px;
+}
+
+/* Hover effect */
+QPushButton#NewOrderButton:hover,
+QPushButton#AddCustomerButton:hover {
+    background-color: #1a1a1a;
+    border: 2px solid #777;
+}
+
+/* Pressed/clicked effect */
+QPushButton#NewOrderButton:pressed,
+QPushButton#AddCustomerButton:pressed {
+    background-color: #333;
+    border: 2px solid #999;
+}
+
+
+/* Frames */
+QFrame#CustomersFrame, QFrame#OrdersFrame, QFrame#DeliveriesFrame {
+    background-color: #363636;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* Scroll Area */
+QScrollArea {
+    border: none;
+    background-color: #1a1a1a;
+}
+
+QScrollArea &gt; QWidget &gt; QWidget {
+    background-color: #1a1a1a;
+}
+
+QScrollBar:vertical {
+    background-color: #2d2d2d;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #4d4d4d;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #5d5d5d;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+}
+
+/* Table Widget */
+QFrame#TableContainer {
+    background-color: transparent;
+    border: none;                  
+}
+
+QTableWidget#OrdersTable {
+    background-color: #1a1a1a;
+    border: 1px solid #4d4d4d;
+    border-radius: 12px;
+    gridline-color: #4d4d4d;
+    margin: 12px 16px;
+    selection-background-color: #363636;
+    outline: 0; /* removes the inner focus rectangle */
+    padding: 4px; /* ensures content doesn't clip the rounded edges */
+}
+
+QHeaderView::section {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    padding: 6px;
+    border: none;
+    border-bottom: 1px solid #4d4d4d;
+}
+
+/* Round the first (left) header cell */
+QHeaderView::section:first {
+    border-top-left-radius: 12px;
+}
+
+/* Round the last (right) header cell */
+QHeaderView::section:last {
+    border-top-right-radius: 12px;
+}
+
+
+QTableWidget#OrdersTable::item {
+    padding: 16px 8px;
+    border-bottom: 1px solid #4d4d4d;
+    color: white;
+}
+
+QTableWidget#OrdersTable::item:selected {
+    background-color: #363636;
+}
+
+QTableWidget#OrdersTable::item:hover {
+    background-color: #2d2d2d;
+}
+
+QHeaderView::section {
+    background-color: #2d2d2d;
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    font-weight: 500;
+    border-bottom: 1px solid #4d4d4d;
+    border-right: 1px solid #4d4d4d;
+}
+
+QHeaderView::section:last {
+    border-right: none;
+}
+
+QHeaderView::section:hover {
+    background-color: #3d3d3d;
+}
+</string>
+  </property>
+  <widget class="QWidget" name="MainMenuCentralWidget">
+   <layout class="QVBoxLayout" name="MainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="HeaderLayout">
+      <property name="leftMargin">
+       <number>40</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>40</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="LogoLabel">
+        <property name="minimumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>⚡</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="TitleLabel">
+        <property name="text">
+         <string>Tailor Shop Manager</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="HeaderSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="CustomersButton">
+        <property name="text">
+         <string>Customers</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="OrdersButton">
+        <property name="text">
+         <string>Orders</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="DeliveryButton">
+        <property name="text">
+         <string>Delivery</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="InventoryButton">
+        <property name="text">
+         <string>Inventory</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="ProfileLabel">
+        <property name="minimumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="ScrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="ScrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1188</width>
+         <height>763</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="ContentLayout">
+        <property name="leftMargin">
+         <number>160</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>160</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="DashboardLabel">
+          <property name="text">
+           <string>Dashboard</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="StatsLayout">
+          <property name="spacing">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="CustomersFrame">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="CustomersFrameLayout">
+             <item>
+              <widget class="QLabel" name="CustomersLabel">
+               <property name="text">
+                <string>Total Customers</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="CustomersValue">
+               <property name="text">
+                <string>120</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="OrdersFrame">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="OrdersFrameLayout">
+             <item>
+              <widget class="QLabel" name="ActiveOrdersLabel">
+               <property name="text">
+                <string>Active Orders</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="ActiveOrdersValue">
+               <property name="text">
+                <string>35</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QFrame" name="DeliveriesFrame">
+            <property name="frameShape">
+             <enum>QFrame::Shape::StyledPanel</enum>
+            </property>
+            <layout class="QVBoxLayout" name="DeliveriesFrameLayout">
+             <item>
+              <widget class="QLabel" name="DeliveriesLabel">
+               <property name="text">
+                <string>Upcoming Deliveries</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="DeliveriesValue">
+               <property name="text">
+                <string>12</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="QuickActionsLabel">
+          <property name="text">
+           <string>Quick Actions</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="ActionsLayout">
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="NewOrderButton">
+            <property name="text">
+             <string>New Order</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="AddCustomerButton">
+            <property name="styleSheet">
+             <string notr="true"/>
+            </property>
+            <property name="text">
+             <string>Add Customer</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="ActionsSpacer">
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="RecentOrdersLabel">
+          <property name="text">
+           <string>Recent Orders</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="TableFrame">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <widget class="QTableWidget" name="OrdersTable">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>300</height>
+              </size>
+             </property>
+             <property name="alternatingRowColors">
+              <bool>false</bool>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+             </property>
+             <property name="horizontalScrollMode">
+              <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+             </property>
+             <property name="showGrid">
+              <bool>false</bool>
+             </property>
+             <property name="sortingEnabled">
+              <bool>false</bool>
+             </property>
+             <attribute name="horizontalHeaderVisible">
+              <bool>true</bool>
+             </attribute>
+             <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
+              <bool>false</bool>
+             </attribute>
+             <attribute name="horizontalHeaderStretchLastSection">
+              <bool>true</bool>
+             </attribute>
+             <attribute name="verticalHeaderVisible">
+              <bool>false</bool>
+             </attribute>
+             <attribute name="verticalHeaderStretchLastSection">
+              <bool>true</bool>
+             </attribute>
+             <row>
+              <property name="text">
+               <string/>
+              </property>
+             </row>
+             <row>
+              <property name="text">
+               <string/>
+              </property>
+             </row>
+             <row>
+              <property name="text">
+               <string/>
+              </property>
+             </row>
+             <row>
+              <property name="text">
+               <string/>
+              </property>
+             </row>
+             <row>
+              <property name="text">
+               <string/>
+              </property>
+             </row>
+             <column>
+              <property name="text">
+               <string>Order ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Customer</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Status</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Total</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Date</string>
+              </property>
+             </column>
+             <item row="0" column="0">
+              <property name="text">
+               <string>#12345</string>
+              </property>
+             </item>
+             <item row="0" column="1">
+              <property name="text">
+               <string>Ethan Harper</string>
+              </property>
+             </item>
+             <item row="0" column="2">
+              <property name="text">
+               <string>Processing</string>
+              </property>
+             </item>
+             <item row="0" column="3">
+              <property name="text">
+               <string>$250</string>
+              </property>
+             </item>
+             <item row="0" column="4">
+              <property name="text">
+               <string>2024-07-26</string>
+              </property>
+             </item>
+             <item row="1" column="0">
+              <property name="text">
+               <string>#12346</string>
+              </property>
+             </item>
+             <item row="1" column="1">
+              <property name="text">
+               <string>Olivia Bennett</string>
+              </property>
+             </item>
+             <item row="1" column="2">
+              <property name="text">
+               <string>Completed</string>
+              </property>
+             </item>
+             <item row="1" column="3">
+              <property name="text">
+               <string>$300</string>
+              </property>
+             </item>
+             <item row="1" column="4">
+              <property name="text">
+               <string>2024-07-25</string>
+              </property>
+             </item>
+             <item row="2" column="0">
+              <property name="text">
+               <string>#12347</string>
+              </property>
+             </item>
+             <item row="2" column="1">
+              <property name="text">
+               <string>Liam Carter</string>
+              </property>
+             </item>
+             <item row="2" column="2">
+              <property name="text">
+               <string>Processing</string>
+              </property>
+             </item>
+             <item row="2" column="3">
+              <property name="text">
+               <string>$180</string>
+              </property>
+             </item>
+             <item row="2" column="4">
+              <property name="text">
+               <string>2024-07-24</string>
+              </property>
+             </item>
+             <item row="3" column="0">
+              <property name="text">
+               <string>#12348</string>
+              </property>
+             </item>
+             <item row="3" column="1">
+              <property name="text">
+               <string>Sophia Evans</string>
+              </property>
+             </item>
+             <item row="3" column="2">
+              <property name="text">
+               <string>Pending</string>
+              </property>
+             </item>
+             <item row="3" column="3">
+              <property name="text">
+               <string>$400</string>
+              </property>
+             </item>
+             <item row="3" column="4">
+              <property name="text">
+               <string>2024-07-23</string>
+              </property>
+             </item>
+             <item row="4" column="0">
+              <property name="text">
+               <string>#12349</string>
+              </property>
+             </item>
+             <item row="4" column="1">
+              <property name="text">
+               <string>Noah Foster</string>
+              </property>
+             </item>
+             <item row="4" column="2">
+              <property name="text">
+               <string>Completed</string>
+              </property>
+             </item>
+             <item row="4" column="3">
+              <property name="text">
+               <string>$220</string>
+              </property>
+             </item>
+             <item row="4" column="4">
+              <property name="text">
+               <string>2024-07-22</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="VerticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

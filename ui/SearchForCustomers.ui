@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CustomerSearchWindow</class>
+ <widget class="QMainWindow" name="CustomerSearchWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Customer Search - Tailor Shop</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* Main Application Styles - Dark Theme */
+QMainWindow {
+    background-color: #1a1a1a;
+    color: white;
+    font-family: &quot;Spline Sans&quot;, &quot;Noto Sans&quot;, sans-serif;
+}
+
+QWidget {
+    background-color: #1a1a1a;
+    color: white;
+}
+
+/* Header Widget */
+QWidget#HeaderWidget {
+    border-bottom: 1px solid #363636;
+    padding: 12px 40px;
+    background-color: #1a1a1a;
+}
+
+/* Logo Label */
+QLabel#LogoLabel {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Title Label */
+QLabel#TitleLabel {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 16px;
+    color: white;
+}
+
+/* Profile Label */
+QLabel#ProfileLabel {
+    background-color: #4d4d4d;
+    border-radius: 20px;
+    margin-left: 32px;
+}
+
+/* Page Title */
+QLabel#PageTitleLabel {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    padding: 16px;
+    margin-bottom: 8px;
+}
+
+/* Section Headers */
+QLabel#CustomerProfileLabel {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    padding: 20px 16px 12px 16px;
+}
+
+/* Search Container */
+QWidget#SearchContainer {
+    background-color: #1a1a1a;
+    padding: 0px;
+}
+
+QWidget#SearchInputContainer {
+    background-color: #363636;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Search Icon */
+QLabel#SearchIcon {
+    background-color: #363636;
+    color: #adadad;
+    font-size: 18px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-right: none;
+}
+
+/* Search Input */
+QLineEdit#SearchInput {
+    background-color: #363636 !important;
+    color: white !important;
+    border: none !important;
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    border-top-left-radius: 0px !important;
+    border-bottom-left-radius: 0px !important;
+    padding: 12px 16px !important;
+    font-size: 16px !important;
+    font-weight: normal !important;
+    min-height: 24px !important;
+}
+
+QLineEdit#SearchInput:focus {
+    background-color: #363636 !important;
+    border: none !important;
+    outline: none !important;
+}
+
+QLineEdit#SearchInput::placeholder {
+    color: #adadad !important;
+}
+
+/* Scroll Area */
+QScrollArea {
+    border: none;
+    background-color: #1a1a1a;
+}
+
+QScrollArea &gt; QWidget &gt; QWidget {
+    background-color: #1a1a1a;
+}
+
+QScrollBar:vertical {
+    background-color: #2d2d2d;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #4d4d4d;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #5d5d5d;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    border: none;
+    background: none;
+}
+
+/* Table Widget */
+QTableWidget#CustomersTable {
+    background-color: #1a1a1a !important;
+    border: 1px solid #4d4d4d !important;
+    border-radius: 12px !important;
+    gridline-color: #4d4d4d !important;
+    margin: 12px 16px !important;
+    selection-background-color: #363636 !important;
+    outline: 0 !important;
+    padding: 4px !important;
+}
+
+QTableWidget#CustomersTable::item {
+    padding: 16px 8px !important;
+    border-bottom: 1px solid #4d4d4d !important;
+    color: #adadad !important;
+    background-color: #1a1a1a !important;
+}
+
+QTableWidget#CustomersTable::item:selected {
+    background-color: #363636 !important;
+    color: white !important;
+}
+
+QTableWidget#CustomersTable::item:hover {
+    background-color: #2d2d2d !important;
+}
+
+/* Special styling for Customer ID column (first column) */
+QTableWidget#CustomersTable::item:first-child {
+    color: white !important;
+    font-weight: 500 !important;
+}
+
+/* Header styling */
+QHeaderView::section {
+    background-color: #2d2d2d !important;
+    color: white !important;
+    padding: 12px 16px !important;
+    border: none !important;
+    font-weight: 500 !important;
+    border-bottom: 1px solid #4d4d4d !important;
+    border-right: 1px solid #4d4d4d !important;
+    font-size: 14px !important;
+}
+
+QHeaderView::section:first {
+    border-top-left-radius: 12px !important;
+}
+
+QHeaderView::section:last {
+    border-top-right-radius: 12px !important;
+    border-right: none !important;
+}
+
+QHeaderView::section:hover {
+    background-color: #3d3d3d !important;
+}
+
+/* Container Widgets */
+QWidget#SearchContainer, QWidget#SearchInputContainer {
+    background-color: transparent;
+}
+
+
+
+
+/* PushButton Widgets */
+
+QPushButton#ShowButton {
+    background-color: black !important;
+    color: white !important;
+    border: 2px solid white !important; /* visible border */
+    border-radius: 20px !important;     /* rounded corners */
+    padding:10px 20px !important;
+    font-weight: bold !important;
+    font-size: 12px !important;
+    min-width: 70px !important;
+    max-height: 30px !important;
+}
+QPushButton#ShowButton:hover {
+    background-color: white !important;
+    color: black !important;
+    border: 2px solid black !important;
+}
+
+
+</string>
+  </property>
+  <widget class="QWidget" name="CentralWidget">
+   <layout class="QVBoxLayout" name="MainLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="HeaderLayout">
+      <property name="leftMargin">
+       <number>40</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>40</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="LogoLabel">
+        <property name="minimumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>16</width>
+          <height>16</height>
+         </size>
+        </property>
+        <property name="text">
+         <string>◊</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="TitleLabel">
+        <property name="text">
+         <string>Tailor Shop</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="HeaderSpacer">
+        <property name="orientation">
+         <enum>Qt::Orientation::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="ProfileLabel">
+        <property name="minimumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>40</width>
+          <height>40</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QScrollArea" name="ScrollArea">
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="ScrollAreaWidgetContents">
+       <property name="geometry">
+        <rect>
+         <x>0</x>
+         <y>0</y>
+         <width>1200</width>
+         <height>740</height>
+        </rect>
+       </property>
+       <layout class="QVBoxLayout" name="ContentLayout">
+        <property name="leftMargin">
+         <number>160</number>
+        </property>
+        <property name="topMargin">
+         <number>20</number>
+        </property>
+        <property name="rightMargin">
+         <number>160</number>
+        </property>
+        <property name="bottomMargin">
+         <number>20</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="PageTitleLabel">
+          <property name="text">
+           <string>Customer Search</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="SearchLayout">
+          <property name="spacing">
+           <number>0</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="SearchInputLayout">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="SearchIcon">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>48</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>48</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>🔍</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignmentFlag::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="SearchInput">
+              <property name="placeholderText">
+               <string>Search for customers by phone number</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QLabel" name="CustomerProfileLabel">
+          <property name="text">
+           <string>Customer Profile</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="CustomersTable">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>300</height>
+           </size>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>false</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectionBehavior::SelectRows</enum>
+          </property>
+          <property name="horizontalScrollMode">
+           <enum>QAbstractItemView::ScrollMode::ScrollPerPixel</enum>
+          </property>
+          <property name="showGrid">
+           <bool>false</bool>
+          </property>
+          <property name="sortingEnabled">
+           <bool>true</bool>
+          </property>
+          <attribute name="horizontalHeaderVisible">
+           <bool>true</bool>
+          </attribute>
+          <attribute name="horizontalHeaderDefaultSectionSize">
+           <number>155</number>
+          </attribute>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <attribute name="verticalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <row>
+           <property name="text">
+            <string/>
+           </property>
+          </row>
+          <column>
+           <property name="text">
+            <string>Customer ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Name</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Email</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Phone</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Address</string>
+           </property>
+          </column>
+          <item row="0" column="0">
+           <property name="text">
+            <string>12345</string>
+           </property>
+          </item>
+          <item row="0" column="1">
+           <property name="text">
+            <string>Ethan Carter</string>
+           </property>
+          </item>
+          <item row="0" column="2">
+           <property name="text">
+            <string>ethan.carter@email.com</string>
+           </property>
+          </item>
+          <item row="0" column="3">
+           <property name="text">
+            <string>(555) 123-4567</string>
+           </property>
+          </item>
+          <item row="0" column="4">
+           <property name="text">
+            <string>123 Main Street, Anytown, USA</string>
+           </property>
+          </item>
+          <item row="1" column="0">
+           <property name="text">
+            <string>67890</string>
+           </property>
+          </item>
+          <item row="1" column="1">
+           <property name="text">
+            <string>Olivia Bennett</string>
+           </property>
+          </item>
+          <item row="1" column="2">
+           <property name="text">
+            <string>olivia.bennett@email.com</string>
+           </property>
+          </item>
+          <item row="1" column="3">
+           <property name="text">
+            <string>(555) 987-6543</string>
+           </property>
+          </item>
+          <item row="1" column="4">
+           <property name="text">
+            <string>456 Oak Avenue, Anytown, USA</string>
+           </property>
+          </item>
+          <item row="2" column="0">
+           <property name="text">
+            <string>24680</string>
+           </property>
+          </item>
+          <item row="2" column="1">
+           <property name="text">
+            <string>Noah Thompson</string>
+           </property>
+          </item>
+          <item row="2" column="2">
+           <property name="text">
+            <string>noah.thompson@email.com</string>
+           </property>
+          </item>
+          <item row="2" column="3">
+           <property name="text">
+            <string>(555) 246-8012</string>
+           </property>
+          </item>
+          <item row="2" column="4">
+           <property name="text">
+            <string>789 Pine Lane, Anytown, USA</string>
+           </property>
+          </item>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="frame">
+          <property name="frameShape">
+           <enum>QFrame::Shape::StyledPanel</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Shadow::Raised</enum>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout">
+           <item>
+            <spacer name="horizontalSpacer">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="ShowButton">
+             <property name="text">
+              <string>Show</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="horizontalSpacer_2">
+             <property name="orientation">
+              <enum>Qt::Orientation::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="VerticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
